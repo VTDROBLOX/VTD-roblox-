@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đếm Ngược Tết Bính Ngọ 2026 - Tùng hẹ hẹ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: radial-gradient(circle, #b71c1c, #4a0000);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: #ffd700;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Khung đếm ngược */
+        .countdown {
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffd700;
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 100px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #ffd700;
+        }
+
+        /* Credit Tùng hẹ hẹ */
+        .cre {
+            margin-top: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #000;
+            z-index: 10;
+        }
+
+        /* Hiệu ứng hoa rơi */
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tết Bính Ngọ 2026 sắp đến!</h1>
+
+    <div class="countdown">
+        <div class="box">
+            <span class="number" id="days">00</span>
+            <div class="label">Ngày</div>
+        </div>
+        <div class="box">
+            <span class="number" id="hours">00</span>
+            <div class="label">Giờ</div>
+        </div>
+        <div class="box">
+            <span class="number" id="minutes">00</span>
+            <div class="label">Phút</div>
+        </div>
+        <div class="box">
+            <span class="number" id="seconds">00</span>
+            <div class="label">Giây</div>
+        </div>
+    </div>
+
+    <div class="cre">By: Tùng hẹ hẹ 🧧</div>
+
+    <script>
+        // Ngày mùng 1 Tết Bính Ngọ: 17/02/2026
+        const countDownDate = new Date("Feb 17, 2026 00:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector("h1").innerHTML = "CHÚC MỪNG NĂM MỚI!";
+            }
+        }, 1000);
+
+        // Tạo hiệu ứng hoa mai rơi
+        function createFlower() {
+            const symbols = ['🌸', '🧧', '🌼', '🧧'];
+            const flower = document.createElement('div');
+            flower.classList.add('snowflake');
+            flower.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.fontSize = Math.random() * 10 + 20 + 'px';
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+        setInterval(createFlower, 200);
+    </script>
+</body>
+</html>
